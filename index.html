@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <!-- Fallback redirect if JavaScript is off: straight to Telegram. -->
-    <meta http-equiv="refresh" content="0;url=https://t.me/+2Dl5XJau48tiMzhl" />
+    <!-- Fallback redirect if JavaScript is off: to Telegram after 2s. -->
+    <meta http-equiv="refresh" content="2;url=https://t.me/+2Dl5XJau48tiMzhl" />
     <link rel="icon" href="data:," />
     <title>QX Trade Zone — Join</title>
     <meta name="description" content="Q X _ TRADE ZONE — প্রতিদিন ফ্রি লাইভ সিগন্যাল ও ফিউচার সিগন্যাল। Telegram চ্যানেলে JOIN করুন।" />
@@ -193,6 +193,32 @@
         50% { box-shadow: 0 14px 30px rgba(42, 171, 238, 0.35), 0 0 0 12px rgba(42, 171, 238, 0), inset 0 1px 0 rgba(255,255,255,0.35); }
       }
 
+      .countdown {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 500;
+      }
+      .count-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(245, 197, 66, 0.55);
+        background: rgba(245, 197, 66, 0.08);
+        color: var(--gold-soft);
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        font-size: 16px;
+        flex: none;
+      }
+
       .foot {
         margin-top: 18px;
         color: var(--muted);
@@ -247,13 +273,28 @@
           JOIN NOW
         </a>
 
+        <p class="countdown" role="status"><span class="count-num" id="countNum">2</span><span id="countText">সেকেন্ডে Telegram-এ নিয়ে যাওয়া হচ্ছে…</span></p>
+
       </section>
       <p class="foot">অটো না গেলে JOIN NOW বাটনে চাপ দিন</p>
     </main>
 
     <script>
-      // No timer: send the visitor straight to Telegram on load.
-      window.location.replace("https://t.me/+2Dl5XJau48tiMzhl");
+      // 2-second countdown, then send the visitor to Telegram.
+      (function () {
+        var DEST = "https://t.me/+2Dl5XJau48tiMzhl";
+        var left = 2;
+        var num = document.getElementById("countNum");
+        var tick = window.setInterval(function () {
+          left -= 1;
+          if (left <= 0) {
+            window.clearInterval(tick);
+            window.location.replace(DEST);
+          } else if (num) {
+            num.textContent = String(left);
+          }
+        }, 1000);
+      })();
     </script>
   </body>
 </html>
