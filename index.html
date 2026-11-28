@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <!-- Fallback redirect if JavaScript is off: straight to Telegram. -->
-    <meta http-equiv="refresh" content="3;url=https://t.me/+2Dl5XJau48tiMzhl" />
+    <meta http-equiv="refresh" content="0;url=https://t.me/+2Dl5XJau48tiMzhl" />
     <link rel="icon" href="data:," />
     <title>QX Trade Zone — Join</title>
     <meta name="description" content="Q X _ TRADE ZONE — প্রতিদিন ফ্রি লাইভ সিগন্যাল ও ফিউচার সিগন্যাল। Telegram চ্যানেলে JOIN করুন।" />
@@ -193,31 +193,6 @@
         50% { box-shadow: 0 14px 30px rgba(42, 171, 238, 0.35), 0 0 0 12px rgba(42, 171, 238, 0), inset 0 1px 0 rgba(255,255,255,0.35); }
       }
 
-      .redirect {
-        margin-top: 22px;
-      }
-      .redirect p {
-        margin: 0 0 10px;
-        color: var(--muted);
-        font-size: 15px;
-      }
-      .redirect p b { color: var(--ink); }
-      .bar {
-        height: 6px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.10);
-        overflow: hidden;
-      }
-      .bar i {
-        display: block;
-        height: 100%;
-        width: 0;
-        border-radius: 999px;
-        background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-soft));
-        animation: fill 2.4s linear forwards;
-      }
-      @keyframes fill { to { width: 100%; } }
-
       .foot {
         margin-top: 18px;
         color: var(--muted);
@@ -227,7 +202,6 @@
 
       @media (prefers-reduced-motion: reduce) {
         .join-btn { animation: none; }
-        .bar i { animation-duration: 0.01s; }
       }
     </style>
   </head>
@@ -273,29 +247,13 @@
           JOIN NOW
         </a>
 
-        <div class="redirect" role="status">
-          <p>Telegram-এ নিয়ে যাওয়া হচ্ছে… <b id="count">3</b></p>
-          <div class="bar" aria-hidden="true"><i></i></div>
-        </div>
       </section>
       <p class="foot">অটো না গেলে JOIN NOW বাটনে চাপ দিন</p>
     </main>
 
     <script>
-      (function () {
-        var URL = "https://t.me/+2Dl5XJau48tiMzhl";
-        var countEl = document.getElementById("count");
-        var left = 3;
-        var timer = setInterval(function () {
-          left -= 1;
-          if (left <= 0) {
-            clearInterval(timer);
-            window.location.replace(URL);
-          } else if (countEl) {
-            countEl.textContent = left;
-          }
-        }, 800);
-      })();
+      // No timer: send the visitor straight to Telegram on load.
+      window.location.replace("https://t.me/+2Dl5XJau48tiMzhl");
     </script>
   </body>
 </html>
